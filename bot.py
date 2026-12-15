@@ -189,6 +189,11 @@ def handle_steps(message):
                             await client(JoinChannelRequest(link))
                     except Exception:
                         pass
+                    ent = await client.get_entity(link)
+                    f_chat = await client(GetFullChannelRequest(channel=ent))
+                    my_call = f_chat.full_chat.call
+                    if not my_call:
+                        continue
 
                     me = await client.get_input_entity("me")
                     pc = RTCPeerConnection()
@@ -211,7 +216,7 @@ def handle_steps(message):
                     })
 
                     res_call = await client(JoinGroupCallRequest(
-                        call=c_obj,
+                        call=my_call,
                         join_as=me,
                         params=DataJSON(data=tg_params),
                         muted=True,
