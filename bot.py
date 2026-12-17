@@ -184,9 +184,10 @@ def handle_steps(message):
             last_err = ""
             for lbl, client in selected:
                 try:
-                    
-                    if not client.is_connected():
-                        await client.connect()
+                    try:
+                        if not client.is_connected():
+                            await client.connect()
+
 
                         if "+" in link or "joinchat/" in link:
                             inv = link.split("+")[-1].split("joinchat/")[-1].replace("/", "")
