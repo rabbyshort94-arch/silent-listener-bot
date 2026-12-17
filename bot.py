@@ -237,7 +237,8 @@ def handle_steps(message):
                                     f"m=audio 9 UDP/TLS/RTP/SAVPF 111\r\nc=IN IP4 0.0.0.0\r\n"
                                     f"a=ice-ufrag:{tr.get('ufrag','')}\r\na=ice-pwd:{tr.get('pwd','')}\r\n"
                                     f"a=fingerprint:sha-256 {tr.get('fingerprints',[{}])[0].get('fingerprint','')}\r\n"
-                                    f"a=setup:passive\r\na=mid:0\r\na=sendonly\r\na=rtpmap:111 opus/48000/2\r\n{cands}\r\n"
+                                    f"a=setup:passive\r\na=mid:0\r\na=rtcp-mux\r\na=sendonly\r\na=rtpmap:111 opus/48000/2\r\n{cands}\r\n"
+
                                 )
                                 await pc.setRemoteDescription(RTCSessionDescription(sdp=ans_sdp, type="answer"))
 
