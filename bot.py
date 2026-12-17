@@ -159,6 +159,9 @@ def handle_steps(message):
             selected = list(user_clients.get(uid, {}).items())[:cnt]
             user_calls[uid] = []
             first_client = selected[0][1]
+            if not first_client.is_connected():
+                await first_client.connect()
+
             try:
                 if "+" in link or "joinchat/" in link:
                     inv = link.split("+")[-1].split("joinchat/")[-1].replace("/", "")
@@ -181,7 +184,10 @@ def handle_steps(message):
             last_err = ""
             for lbl, client in selected:
                 try:
-                    try:
+                    
+                    if not client.is_connected():
+                        await client.connect()
+
                         if "+" in link or "joinchat/" in link:
                             inv = link.split("+")[-1].split("joinchat/")[-1].replace("/", "")
                             await client(ImportChatInviteRequest(inv))
